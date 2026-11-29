@@ -1,4 +1,5 @@
 import json
+import sys
 import warnings
 from contextlib import contextmanager
 from hashlib import sha256
@@ -9,6 +10,10 @@ import cv2
 import streamlit as st
 from streamlit_image_coordinates import streamlit_image_coordinates
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from core.analysis import analyze_video
 from core.marker_tracker import BLUE_HSV_LOWER, BLUE_HSV_UPPER, MIN_MARKER_AREA_PX2
 from core.video_loader import extract_frame, load_video
@@ -16,7 +21,7 @@ from export.csv_exporter import export_motion_csv
 from visualization.plots import plot_motion, plot_motion_summary
 
 
-SAMPLE_CONFIG = Path(__file__).resolve().parents[1] / "data" / "objektjaeger_blue_marker_test.json"
+SAMPLE_CONFIG = REPO_ROOT / "data" / "objektjaeger_blue_marker_test.json"
 FILTER_MODES = ("필터 끔", "필터 켬", "필터 전후 비교")
 
 
